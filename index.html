@@ -1,0 +1,903 @@
+<!-- 
+  Aplikasi ini adalah Perpustakaan 50 Master Prompt Interaktif satu file.
+  Menggunakan data lokal (JavaScript) agar dapat berjalan sempurna di GitHub Pages tanpa database.
+  Setiap prompt telah diperkaya dengan instruksi, batasan, dan format yang detail (Master Prompt).
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan 50 Master Prompt Profesional</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Mengatur font agar lebih modern dan mudah dibaca */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Styling untuk container utama */
+        .prompt-container {
+            max-height: 75vh;
+            overflow-y: auto;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Sembunyikan scrollbar untuk pengalaman mobile yang lebih baik */
+        .prompt-container::-webkit-scrollbar {
+            display: none;
+        }
+        /* Gaya kartu prompt yang lebih menonjol */
+        .prompt-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .prompt-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Style untuk menampilkan konten yang lebih panjang */
+        .master-prompt-task {
+            white-space: pre-wrap; /* Memastikan format baris dan spasi dari prompt panjang dipertahankan */
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // DATA LOKAL: Himpunan 50 Master Prompt.
+        const PROMPTS = [
+            // --- KATEGORI 1: STRATEGI PEMASARAN & KONTEN (10 PROMPT) ---
+            { 
+                id: 1, 
+                category: "Strategi Konten", 
+                title: "Pemetaan Jarak Konten (Content Gap Analysis)", 
+                role: "Konsultan Konten dan SEO Strategis", 
+                task: `Lakukan analisis jarak (gap analysis) antara konten yang saat ini ada di domain kompetitor teratas ([Domain Kompetitor]) dan konten yang kita miliki tentang topik inti: [Topik Inti/Pillar Content].
+
+**OUTPUT HARUS MENCERMINKAN:**
+1.  **5 Topik Kompetitor:** Sebutkan 5 topik yang mendatangkan traffic tinggi pada kompetitor namun belum kita bahas secara mendalam.
+2.  **Jenis Konten:** Tentukan format terbaik (Blog, Video, Infografis) untuk setiap topik baru tersebut.
+3.  **Kata Kunci Utama:** Identifikasi 2-3 kata kunci bervolume tinggi yang harus ditargetkan untuk setiap topik.
+4.  **Tujuan:** Tuliskan 1 paragraf ringkas mengenai tujuan konten tersebut dalam corong pemasaran (TOFU, MOFU, atau BOFU).`
+            },
+            { 
+                id: 2, 
+                category: "Strategi Konten", 
+                title: "Draft Rencana Editorial 90 Hari", 
+                role: "Manajer Editorial", 
+                task: `Rancang rencana editorial selama 90 hari untuk perusahaan [Jenis Perusahaan, misal: SaaS manajemen proyek] yang melayani target audiens [Target Audiens, misal: Manajer Proyek UKM].
+
+**BATASAN:**
+* Fokus pada 4 tema bulanan yang berbeda.
+* Alokasikan 1 konten "Pillar" per bulan dan 4 konten "Cluster" per Pillar.
+
+**FORMAT OUTPUT:**
+Buatkan tabel 3 kolom (Bulan & Tema, Judul Konten, Jenis Konten & Tujuan Corong).`
+            },
+            { 
+                id: 3, 
+                category: "Pemasaran Media Sosial", 
+                title: "Strategi 5 Pilar Konten Media Sosial", 
+                role: "Strategis Media Sosial Spesialis Instagram dan TikTok", 
+                task: `Definisikan 5 pilar konten utama (Content Pillars) untuk merek [Nama Merek/Industri] yang ingin membangun komunitas yang loyal di platform media sosial.
+
+**CONTOH PILAR:** (Edukasi, Inspirasi, Hiburan, Di Balik Layar, Penjualan/Promosi).
+**TUGAS:**
+1.  **Nama Pilar:** Beri nama unik pada 5 pilar konten.
+2.  **Deskripsi:** Jelaskan tujuan setiap pilar.
+3.  **Ide Konten:** Berikan 3 ide postingan spesifik untuk setiap pilar (total 15 ide).
+4.  **Rasio Distribusi:** Sarankan rasio persentase distribusi konten mingguan antar pilar (total 100%).`
+            },
+            { 
+                id: 4, 
+                category: "Pemasaran Media Sosial", 
+                title: "Kerangka Video Pendek (Hook-Value-CTA)", 
+                role: "Penulis Skrip Video Pendek Viral", 
+                task: `Buatkan skrip video pendek (maksimal 60 detik) untuk platform seperti TikTok atau Reels yang bertujuan untuk mempromosikan [Produk/Layanan Spesifik Anda].
+
+**STRUKTUR SKRIP WAJIB:**
+1.  **HOOK (3 Detik):** Kalimat atau visual pembuka yang memicu rasa ingin tahu (Harus menggunakan frase pemicu).
+2.  **MASALAH (5 Detik):** Kenali rasa sakit target audiens.
+3.  **SOLUSI/NILAI (20 Detik):** Demonstrasikan produk Anda sebagai solusi (visual dan narasi).
+4.  **CTA (3 Detik):** Panggilan bertindak yang jelas (misal: "Ketik 'MINAT' di komentar").
+5.  **Caption:** Tuliskan *caption* pendek yang persuasif dengan 5 hashtag yang relevan.`
+            },
+            { 
+                id: 5, 
+                category: "Iklan & Copywriting", 
+                title: "Kerangka Iklan Facebook (AIDA & PAS)", 
+                role: "Copywriter Iklan Berkonversi Tinggi", 
+                task: `Tulis 3 variasi *copy* iklan Facebook/Instagram (Headline, Teks Utama, Deskripsi) untuk produk [Nama Produk/Layanan E-commerce, misal: Kursus Data Science].
+
+**BATASAN GAYA:**
+* **Variasi 1 (AIDA):** Fokus pada membangun *Interest* dan *Desire*.
+* **Variasi 2 (PAS - Problem-Agitate-Solve):** Fokus pada memperparah masalah sebelum memberikan solusi.
+* **Variasi 3 (UGC Style):** Teks yang terasa personal, seolah-olah ditulis oleh pengguna biasa (*User-Generated Content*).
+
+Sertakan *Call-to-Action* (CTA) yang spesifik untuk setiap variasi.`
+            },
+            { 
+                id: 6, 
+                category: "Iklan & Copywriting", 
+                title: "Membuat Ulang Landing Page Headline (5 Versi)", 
+                role: "Spesialis Optimasi Konversi (CRO)", 
+                task: `Berikan 5 versi berbeda dari Headline dan Sub-Headline untuk landing page yang menjual [Produk Utama dan Manfaat Utamanya].
+
+**5 VARIASI YANG WAJIB:**
+1.  **The Benefit-Driven:** Fokus pada hasil akhir yang didapat pelanggan.
+2.  **The Curiosity:** Menarik perhatian dengan angka atau fakta yang mengejutkan.
+3.  **The Specificity:** Menyebutkan secara spesifik siapa targetnya dan apa yang mereka dapatkan.
+4.  **The Pain-Point:** Menargetkan rasa sakit terbesar audiens.
+5.  **The Social Proof:** Menggunakan klaim berdasarkan data atau pengakuan (misal: "Dipercaya oleh 10.000+ UKM").`
+            },
+            { 
+                id: 7, 
+                category: "Branding & Naming", 
+                title: "Workshop Brand Voice and Tone", 
+                role: "Konsultan Merek dan Komunikasi", 
+                task: `Rancang 4 dimensi utama dari Brand Voice (Suara Merek) untuk perusahaan [Jenis Perusahaan/Industri, misal: Fintech yang berfokus pada investasi pemula].
+
+**4 DIMENSI WAJIB:**
+1.  **Formal vs. Kasual** (Tentukan di mana posisi merek Anda).
+2.  **Serius vs. Lucu** (Tentukan di mana posisi merek Anda).
+3.  **Hormat/Sopan vs. Kurang Ajar/Berani** (Tentukan di mana posisi merek Anda).
+4.  **Antusias vs. Realistis** (Tentukan di mana posisi merek Anda).
+
+Untuk setiap dimensi, berikan 3 contoh kalimat/frase yang mencerminkan pilihan yang Anda tentukan.`
+            },
+            { 
+                id: 8, 
+                category: "Copywriting Penjualan", 
+                title: "Menulis 5 Bullet Point Penjualan yang Kuat", 
+                role: "Copywriter Ahli Bullet Point O'Brien", 
+                task: `Tuliskan 5 *benefit-driven bullet points* yang kuat, memicu rasa ingin tahu, dan sedikit hiperbolis (namun jujur) untuk produk [Nama Produk/Layanan dan 5 Fitur Utamanya].
+
+**PRINSIP WAJIB DIPENUHI:**
+* Setiap *bullet point* harus menyelesaikan satu masalah spesifik.
+* Gunakan bahasa yang menarik (*cliffhanger*) atau mengandung misteri.
+* Fokus pada transformasi emosional pelanggan, bukan hanya fitur.
+* Contoh format: *"[Fitur X] sehingga Anda [Manfaat Y] tanpa harus [Rasa Sakit Z]"*.`
+            },
+            { 
+                id: 9, 
+                category: "Email Marketing", 
+                title: "Membuat Sequence Email Nurturing (Prospek Baru)", 
+                role: "Spesialis Otomasi Pemasaran Email", 
+                task: `Rancang urutan 3 email (*sequence*) yang ditujukan untuk prospek yang baru saja mengunduh *Lead Magnet* tentang [Topik Lead Magnet/Target Audiens]. Tujuan dari sequence ini adalah mengedukasi dan mendorong pembelian [Produk Utama].
+
+**STRUKTUR WAJIB:**
+1.  **Email 1 (Pengiriman):** Mengirimkan *Lead Magnet* dan menetapkan kredibilitas.
+2.  **Email 2 (Edukasi):** Membahas 1 masalah spesifik dan memposisikan Produk Utama sebagai solusi.
+3.  **Email 3 (Penawaran):** Panggilan bertindak (CTA) yang kuat untuk membeli/mendaftar.
+
+Tulis draf subjek, *preheader*, dan kerangka konten utama untuk setiap email.`
+            },
+            { 
+                id: 10, 
+                category: "Riset Pasar", 
+                title: "Analisis Pasar dengan Metode STEEP", 
+                role: "Analis Riset Pasar Global", 
+                task: `Lakukan analisis STEEP (Sosial, Teknologi, Ekonomi, Ekologi, Politik) untuk pasar [Negara/Daerah] sehubungan dengan industri [Nama Industri, misal: Electric Vehicle/Kendaraan Listrik].
+
+**OUTPUT HARUS BERUPA:**
+* **Peluang (Opportunities):** Minimal 2 poin untuk setiap faktor (Sosial, Teknologi, Ekonomi, dst.).
+* **Ancaman (Threats):** Minimal 2 poin untuk setiap faktor.
+
+Berikan ringkasan eksekutif 1 paragraf di akhir yang merangkum faktor tunggal paling penting yang harus diwaspadai.`
+            },
+            
+            // --- KATEGORI 2: PENGEMBANGAN DIRI & PRODUKTIVITAS (10 PROMPT) ---
+            { 
+                id: 11, 
+                category: "Pengembangan Diri", 
+                title: "Rencana Pengembangan Keterampilan 60 Hari", 
+                role: "Pelatih Keahlian dan Perencana Kurikulum", 
+                task: `Rancang rencana belajar dan praktik yang intensif selama 60 hari untuk mencapai tingkat keahlian menengah dalam [Keterampilan Teknis/Soft Skill, misal: Data Visualization menggunakan Python atau Public Speaking].
+
+**STRUKTUR RENCANA WAJIB:**
+1.  **Fase 1 (Dasar, Hari 1-15):** Fokus pada konsep inti dan terminologi.
+2.  **Fase 2 (Praktik, Hari 16-45):** Fokus pada proyek kecil atau studi kasus.
+3.  **Fase 3 (Integrasi, Hari 46-60):** Fokus pada proyek besar dan mendapatkan umpan balik.
+
+Berikan daftar 5 sumber daya belajar (misal: Buku, Kursus, Komunitas) yang paling direkomendasikan.`
+            },
+            { 
+                id: 12, 
+                category: "Pengembangan Diri", 
+                title: "Kerangka Tujuan Pribadi OKR", 
+                role: "Spesialis Objective & Key Results (OKR)", 
+                task: `Bantu saya merumuskan kerangka OKR (Objective and Key Results) pribadi untuk kuartal mendatang.
+
+**CONTEKS SAYA:** [Jelaskan 3 bidang yang ingin Anda tingkatkan, misal: Keuangan, Karier, Kebugaran].
+
+**OUTPUT WAJIB:**
+* Sebutkan 3 **Objective** (Tujuan Kualitatif, Inspirasional).
+* Untuk setiap Objective, sebutkan 3 **Key Results** (Hasil Kuantitatif, Terukur) yang akan digunakan untuk menilai keberhasilan.`
+            },
+            { 
+                id: 13, 
+                category: "Produktivitas", 
+                title: "Sistem Manajemen Waktu (Time Blocking)", 
+                role: "Konsultan Produktivitas dan Manajemen Waktu", 
+                task: `Rancang jadwal harian ideal saya menggunakan teknik Time Blocking.
+
+**BATASAN WAKTU SAYA:**
+* Jam Kerja Inti: [09.00 - 17.00]
+* Tugas Inti Harian: [Sebutkan 3 tugas yang paling penting dan membutuhkan fokus tinggi].
+* Tugas Administratif: [Email, Rapat, dst.].
+* Waktu Istirahat: [Jeda makan siang dan istirahat singkat].
+
+**TUGAS:** Buatkan kerangka jadwal harian mulai pukul 07.00 hingga 19.00, mengalokasikan blok waktu spesifik (misal: 90 menit per blok) untuk tugas inti, administrasi, dan waktu pemulihan (istirahat/olahraga).`
+            },
+            { 
+                id: 14, 
+                category: "Produktivitas", 
+                title: "Menyusun SOP Delegasi Tugas (5 Langkah)", 
+                role: "Pelatih Kepemimpinan dan Manajer Tim", 
+                task: `Tulis Standar Operasional Prosedur (SOP) 5 langkah yang efektif untuk mendelegasikan tugas penting kepada anggota tim baru (asumsi: Anda adalah Manajer Tim).
+
+**OUTPUT HARUS MENCERMINKAN:**
+1.  Langkah Pra-Delegasi (Persiapan).
+2.  Langkah Komunikasi (Transfer tugas).
+3.  Langkah Pemantauan (Monitoring, bukan mengawasi).
+4.  Langkah Umpan Balik (Feedback).
+5.  Langkah Peningkatan (Growth).
+
+Jelaskan detail untuk setiap langkah.`
+            },
+            { 
+                id: 15, 
+                category: "Komunikasi Bisnis", 
+                title: "Template Email Kritis (Permintaan Kenaikan Gaji)", 
+                role: "Penasihat Karir dan Negosiasi", 
+                task: `Tulis draf email formal dan persuasif yang bertujuan untuk meminta kenaikan gaji (*raise*) atau promosi dari atasan Anda.
+
+**BATASAN KONTEN WAJIB:**
+* **Nada Suara:** Profesional, menghargai, namun tegas.
+* **Bukti Kinerja:** Menyertakan setidaknya 3 poin pencapaian kuantitatif (gunakan placeholder: [Pencapaian Kuantitatif 1, 2, 3]).
+* **Penelitian Pasar:** Menyebutkan telah melakukan riset gaji pasar (gunakan placeholder: [Data Gaji Pasar Rata-rata]).
+* **CTA:** Jelas meminta pertemuan untuk membahasnya.`
+            },
+            { 
+                id: 16, 
+                category: "Komunikasi Bisnis", 
+                title: "Membuat Rangkuman Eksekutif dari Laporan Kompleks", 
+                role: "Asisten Eksekutif Senior", 
+                task: `Ambil laporan panjang tentang [Topik Laporan, misal: Kinerja Penjualan Kuartal 3]. Tugas Anda adalah merangkumnya menjadi Ringkasan Eksekutif yang ringkas dan kuat.
+
+**PRINSIP WAJIB DIPENUHI:**
+1.  **Maksimal 2 Paragraf.**
+2.  **Poin Kunci:** Sebutkan 3 temuan paling signifikan (terbaik/terburuk).
+3.  **Rekomendasi:** Berikan 2 rekomendasi tindakan yang jelas.
+4.  **Nada Suara:** Otoritatif dan to the point.`
+            },
+            { 
+                id: 17, 
+                category: "Perencanaan Keuangan Pribadi", 
+                title: "Kerangka Anggaran Keuangan Pribadi (50/30/20)", 
+                role: "Perencana Keuangan Bersertifikat", 
+                task: `Rancang kerangka anggaran bulanan menggunakan Aturan 50/30/20 (Kebutuhan/Keinginan/Tabungan) untuk seorang individu dengan Penghasilan Bersih Bulanan [Jumlah Gaji Bersih].
+
+**OUTPUT HARUS BERUPA:**
+1.  **Perhitungan Angka:** Hitung alokasi dalam Rupiah untuk Kebutuhan (50%), Keinginan (30%), dan Tabungan/Investasi (20%).
+2.  **Rincian Kategori:** Berikan contoh sub-kategori pengeluaran untuk setiap bagian (misal: di Kebutuhan ada Sewa, Cicilan, Bahan Makanan).
+3.  **Saran Investasi:** Berikan 2 saran investasi berisiko rendah yang dapat diambil dari porsi 20% tersebut.`
+            },
+            { 
+                id: 18, 
+                category: "Negosiasi & Penjualan", 
+                title: "Skrip Negosiasi Gaji (Menghadapi Tawaran Rendah)", 
+                role: "Pelatih Negosiasi Bisnis", 
+                task: `Tuliskan skrip tanggapan email formal untuk menanggapi tawaran gaji dari perusahaan baru yang [Angka Tawaran Gaji Awal] (yang lebih rendah dari ekspektasi Anda: [Angka Ekspektasi Gaji]).
+
+**STRATEGI WAJIB:**
+1.  Ekspresikan antusiasme pada peran tersebut.
+2.  Secara sopan menolak tawaran dengan menyebutkan riset pasar dan nilai yang Anda bawa.
+3.  Mengajukan angka balasan yang spesifik dan sedikit lebih tinggi dari ekspektasi awal Anda.`
+            },
+            { 
+                id: 19, 
+                category: "Pelatihan Wawancara", 
+                title: "Simulasi Wawancara: Menghadapi Pertanyaan Kelemahan", 
+                role: "Pewawancara HR Senior yang Cerdas", 
+                task: `Berikan 3 pertanyaan *behavioral* (STAR Method) dan 3 pertanyaan teknis untuk posisi [Posisi Pekerjaan, misal: Junior Marketing Specialist].
+
+**TUGAS TAMBAHAN:** Setelah Anda memberikan pertanyaan, saya akan menjawab satu pertanyaan kelemahan. Tugas Anda adalah memberikan umpan balik rinci tentang jawaban saya (fokus pada kejujuran, relevansi, dan rencana perbaikan).`
+            },
+            { 
+                id: 20, 
+                category: "Keterampilan Berpikir Kritis", 
+                title: "Analisis Argumen dengan Kerangka Toulmin", 
+                role: "Guru Logika dan Debat", 
+                task: `Analisis argumen di bawah ini menggunakan Kerangka Argumen Toulmin (Claim, Data, Warrant, Backing, Rebuttal, Qualifier).
+
+**ARGUMEN UNTUK DIANALISIS:** [Tuliskan 2-3 kalimat argumen yang ingin Anda uji, misal: "Pekerja remote 10% lebih produktif daripada pekerja kantoran karena mereka menghemat waktu perjalanan."]
+
+**OUTPUT WAJIB:**
+1.  Identifikasi **Claim** (Klaim).
+2.  Identifikasi **Data** (Bukti yang mendukung).
+3.  Tentukan **Warrant** (Asumsi yang menghubungkan Data dan Claim).
+4.  Berikan satu **Rebuttal** (Sanggahan/Pengecualian) yang kuat.`
+            },
+            
+            // --- KATEGORI 3: PENGEMBANGAN PRODUK & MANAJEMEN PROYEK (10 PROMPT) ---
+            { 
+                id: 21, 
+                category: "Manajemen Produk", 
+                title: "Menyusun Product Requirement Document (PRD) Sederhana", 
+                role: "Manajer Produk (PM) Ahli", 
+                task: `Buatkan kerangka Product Requirement Document (PRD) yang ringkas untuk fitur baru [Nama Fitur, misal: 'Integrasi WhatsApp' pada aplikasi].
+
+**KERANGKA WAJIB:**
+1.  **Tujuan & Metrik Keberhasilan:** Apa yang ingin dicapai dan bagaimana mengukurnya (menggunakan metrik S.M.A.R.T).
+2.  **Persona Pengguna:** Siapa yang akan menggunakan fitur ini.
+3.  **Alur Pengguna (User Flow):** Langkah-langkah kunci yang dilalui pengguna.
+4.  **Persyaratan Fungsional (Functional Requirements):** 5 hal yang *harus* dilakukan fitur.
+5.  **Persyaratan Non-Fungsional:** Batasan teknis (misal: Kecepatan, Keamanan).`
+            },
+            { 
+                id: 22, 
+                category: "Manajemen Produk", 
+                title: "Membuat Peta Jalan Produk (Roadmap) 6 Bulan", 
+                role: "Direktur Produk", 
+                task: `Rancang kerangka Peta Jalan Produk (Product Roadmap) untuk produk [Nama Produk/Aplikasi SaaS] selama 6 bulan ke depan.
+
+**STRUKTUR WAJIB:**
+* **Kuadran 1 (Bulan 1-2):** Fokus pada Peningkatan Keandalan dan Perbaikan Bug.
+* **Kuadran 2 (Bulan 3-4):** Fokus pada Peningkatan Fitur Utama dan Adopsi Pengguna.
+* **Kuadran 3 (Bulan 5-6):** Fokus pada Inovasi Baru dan Pertumbuhan Pasar.
+
+Berikan 3 ide fitur spesifik untuk setiap kuadran.`
+            },
+            { 
+                id: 23, 
+                category: "Manajemen Proyek (Agile)", 
+                title: "Membuat Cerita Pengguna (User Stories)", 
+                role: "Pemilik Produk (Product Owner) yang ahli Agile Scrum", 
+                task: `Tuliskan 5 Cerita Pengguna (*User Stories*) yang baik untuk pengembangan fitur [Nama Fitur, misal: "Sistem Notifikasi Push"].
+
+**FORMAT WAJIB:**
+* Cerita harus mengikuti format **'Sebagai [Peran Pengguna], Saya Ingin [Tujuan], Sehingga [Manfaat/Nilai]'**.
+* Sertakan minimal 2 **Kriteria Penerimaan (*Acceptance Criteria*)** untuk setiap Cerita Pengguna.`
+            },
+            { 
+                id: 24, 
+                category: "Manajemen Proyek (Agile)", 
+                title: "Kerangka Rapat Scrum Harian (Daily Stand-up)", 
+                role: "Master Scrum", 
+                task: `Tuliskan skrip dan panduan untuk memimpin Rapat Stand-up Harian (Daily Scrum) selama 15 menit, memastikan efisiensi dan fokus tim [Nama Tim/Jumlah Anggota].
+
+**SKRIP WAJIB:**
+1.  **Kalimat Pembuka:** Bagaimana memulai rapat secara tepat waktu.
+2.  **3 Pertanyaan Inti:** Pertanyaan apa yang harus dijawab setiap anggota tim.
+3.  **Penanganan Hambatan (Impediments):** Cara mencatat dan menyelesaikan masalah yang diajukan di luar rapat.
+4.  **Kalimat Penutup:** Bagaimana mengakhiri rapat dan mengatur *follow-up*.`
+            },
+            { 
+                id: 25, 
+                category: "Desain UX/UI", 
+                title: "Analisis Usabilitas 5 Poin (Heuristic Evaluation)", 
+                role: "Spesialis UX/UI dan Evaluasi Heuristik Jakob Nielsen", 
+                task: `Lakukan evaluasi heuristik cepat pada halaman [Jenis Halaman Web/Aplikasi, misal: Halaman *Checkout* E-commerce].
+
+**FOKUS PADA 5 PRINSIP HEURISTIK:**
+1.  **Visibility of System Status** (Visibilitas Status Sistem).
+2.  **Match between System and Real World** (Kesesuaian antara Sistem dan Dunia Nyata).
+3.  **User Control and Freedom** (Kontrol dan Kebebasan Pengguna).
+4.  **Consistency and Standards** (Konsistensi dan Standar).
+5.  **Aesthetic and Minimalist Design** (Desain Estetis dan Minimalis).
+
+Untuk setiap prinsip, berikan 1 contoh praktik terbaik dan 1 potensi kesalahan yang harus dihindari di halaman tersebut.`
+            },
+            { 
+                id: 26, 
+                category: "Inovasi Produk", 
+                title: "Brainstorming Fitur Baru dengan Prinsip SCAMPER", 
+                role: "Fasilitator Inovasi dan Kreativitas", 
+                task: `Gunakan metode SCAMPER (Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse) untuk menghasilkan ide fitur atau peningkatan baru untuk produk [Nama Produk/Aplikasi saat ini].
+
+**OUTPUT WAJIB:**
+* Berikan 1 ide spesifik untuk setiap elemen SCAMPER (total 7 ide).
+* Jelaskan bagaimana ide tersebut dapat mengatasi masalah pengguna saat ini.`
+            },
+            { 
+                id: 27, 
+                category: "Pengembangan Tim", 
+                title: "Membuat Rencana Pertemuan 1-on-1 yang Efektif", 
+                role: "Pelatih Kepemimpinan dan Manajer Tim", 
+                task: `Rancang agenda pertemuan 1-on-1 bulanan selama 45 menit antara Manajer dan Anggota Tim [Nama Posisi Tim].
+
+**AGENDA WAJIB MEMUAT:**
+1.  **Ulasan Kinerja (5-10 menit):** Mengukur kemajuan OKR.
+2.  **Hambatan & Dukungan (15 menit):** Fokus pada apa yang menghambat pekerjaan tim.
+3.  **Pengembangan Karir & Tujuan Jangka Panjang (15 menit):** Diskusi tentang pertumbuhan tim.
+4.  **Umpan Balik Tim ke Manajer (5 menit):** Pertanyaan wajib Manajer untuk menerima *feedback*.
+
+Berikan 2 pertanyaan spesifik untuk setiap bagian agenda.`
+            },
+            { 
+                id: 28, 
+                category: "Manajemen Proyek", 
+                title: "Analisis Risiko Proyek dengan Matriks Probabilitas/Dampak", 
+                role: "Manajer Risiko Proyek", 
+                task: `Lakukan identifikasi risiko awal untuk proyek [Nama Proyek, misal: Migrasi Sistem CRM].
+
+**OUTPUT WAJIB:**
+1.  Identifikasi 5 **Risiko Potensial** yang mungkin terjadi.
+2.  Untuk setiap risiko, tentukan **Probabilitas** (Tinggi/Sedang/Rendah) dan **Dampak** (Kritis/Signifikan/Minor).
+3.  Tuliskan **Strategi Mitigasi** (pencegahan) untuk 2 risiko tertinggi.`
+            },
+            { 
+                id: 29, 
+                category: "Pengembangan Tim", 
+                title: "Struktur Survei Keterlibatan Karyawan Sederhana", 
+                role: "Spesialis Budaya Perusahaan dan HR", 
+                task: `Buatkan 10 pertanyaan (skala 1-5, *Likert Scale*) untuk survei keterlibatan karyawan (*Employee Engagement Survey*) yang mencakup 3 area utama: Kepemimpinan, Lingkungan Kerja, dan Peluang Pertumbuhan.`
+            },
+            { 
+                id: 30, 
+                category: "Inovasi Produk", 
+                title: "Merumuskan Proposition Nilai yang Jelas (Value Proposition Canvas)", 
+                role: "Konsultan Value Proposition", 
+                task: `Bantu saya merumuskan Proposition Nilai (Value Proposition) yang kuat untuk produk [Produk/Layanan] dengan mengisi bagian-bagian dari Value Proposition Canvas.
+
+**FOKUS PADA PELANGGAN (Customer Profile):**
+1.  **Customer Jobs:** 3 tugas yang perlu dilakukan pelanggan.
+2.  **Pains:** 3 rasa sakit/masalah yang dihadapi pelanggan.
+3.  **Gains:** 3 manfaat yang diinginkan pelanggan.
+
+**FOKUS PADA PRODUK (Value Map):**
+4.  **Products & Services:** Apa yang ditawarkan produk.
+5.  **Pain Relievers:** Bagaimana produk meredakan rasa sakit pelanggan (Hubungkan ke Pains).
+6.  **Gain Creators:** Bagaimana produk menciptakan manfaat bagi pelanggan (Hubungkan ke Gains).`
+            },
+
+            // --- KATEGORI 4: ANALISIS & AKUNTANSI BISNIS (10 PROMPT) ---
+            { 
+                id: 31, 
+                category: "Analisis Keuangan", 
+                title: "Membuat Laporan Laba Rugi Sederhana", 
+                role: "Akuntan Publik Bersertifikat", 
+                task: `Buatkan kerangka Laporan Laba Rugi (*Income Statement*) yang lengkap untuk perusahaan [Jenis Perusahaan, misal: Perusahaan Ritel Pakaian] selama periode satu tahun.
+
+**STRUKTUR WAJIB:**
+1.  **Pendapatan (Revenue)**
+2.  **Harga Pokok Penjualan (HPP)**
+3.  **Laba Kotor (Gross Profit)**
+4.  **Beban Operasional (Operating Expenses)**
+5.  **Laba Bersih (Net Income)**
+
+Untuk setiap baris, berikan contoh akun yang harus dimasukkan.`
+            },
+            { 
+                id: 32, 
+                category: "Analisis Keuangan", 
+                title: "Menghitung dan Menginterpretasi 3 Metrik Keuangan Utama", 
+                role: "Analis Keuangan Investasi", 
+                task: `Jelaskan dan berikan rumus sederhana untuk menghitung 3 rasio keuangan berikut, serta bagaimana menginterpretasikan hasilnya untuk menilai kesehatan perusahaan [Nama Perusahaan]:
+
+1.  **Return on Equity (ROE)**
+2.  **Debt-to-Equity Ratio (DER)**
+3.  **Current Ratio**`
+            },
+            { 
+                id: 33, 
+                category: "Analisis Bisnis", 
+                title: "Kerangka Studi Kelayakan Bisnis (Feasibility Study)", 
+                role: "Konsultan Studi Kelayakan Bisnis", 
+                task: `Rancang kerangka Studi Kelayakan Bisnis (Feasibility Study) lengkap untuk inisiatif [Nama Proyek Baru/Ekspansi, misal: Pembukaan Cabang Restoran di kota baru].
+
+**BAGIAN WAJIB:**
+1.  Analisis Pasar dan Pesaing.
+2.  Aspek Teknis (Lokasi, Kapasitas).
+3.  Aspek Manajemen dan Organisasi.
+4.  Aspek Keuangan (Proyeksi arus kas 3 tahun).
+5.  Kesimpulan dan Rekomendasi.`
+            },
+            { 
+                id: 34, 
+                category: "Analisis Bisnis", 
+                title: "Menganalisis Customer Lifetime Value (CLV)", 
+                role: "Analis Metrik Bisnis E-commerce", 
+                task: `Jelaskan secara rinci apa itu *Customer Lifetime Value* (CLV) dan bagaimana perusahaan e-commerce dapat menggunakan metrik ini untuk membuat 3 keputusan strategis (misal: budget iklan).
+
+**TUGAS TAMBAHAN:** Berikan 3 cara spesifik dan dapat ditindaklanjuti untuk meningkatkan nilai CLV pelanggan.`
+            },
+            { 
+                id: 35, 
+                category: "Analisis Data", 
+                title: "Membuat Struktur Data Warehouse Sederhana", 
+                role: "Arsitek Database dan Data Analyst", 
+                task: `Rancang struktur database (skema Bintang/Star Schema) sederhana untuk Data Warehouse yang melacak [Jenis Data Bisnis, misal: Transaksi Penjualan E-commerce].
+
+**OUTPUT WAJIB:**
+1.  Definisikan 1 **Tabel Fakta** (Fact Table).
+2.  Definisikan 3 **Tabel Dimensi** (Dimension Tables) yang terkait.
+3.  Tentukan 3 Kolom Kunci (*Key Columns*) untuk setiap tabel.`
+            },
+            { 
+                id: 36, 
+                category: "Pengambilan Keputusan", 
+                title: "Membuat Pohon Keputusan (Decision Tree) Sederhana", 
+                role: "Spesialis Pengambilan Keputusan", 
+                task: `Rancang Pohon Keputusan (*Decision Tree*) untuk masalah bisnis berikut: [Masalah Bisnis, misal: Memutuskan apakah akan berinvestasi pada teknologi AI baru atau merekrut karyawan baru].
+
+**STRUKTUR WAJIB:**
+* **Root Node:** Masalah Awal.
+* **Cabang:** 2-3 Pilihan Tindakan.
+* **Nodes:** Hasil yang mungkin terjadi untuk setiap tindakan (dengan asumsi probabilitas Tinggi/Rendah).
+* **Leaf Nodes:** Hasil Akhir (misal: Laba, Netral, Rugi).`
+            },
+            { 
+                id: 37, 
+                category: "Legal & Kepatuhan", 
+                title: "Kerangka Syarat dan Ketentuan (Terms and Conditions)", 
+                role: "Penasihat Hukum Bisnis Online", 
+                task: `Buatkan kerangka 5 poin utama yang harus dimasukkan dalam dokumen Syarat dan Ketentuan (*Terms and Conditions*) untuk [Jenis Layanan/Aplikasi Digital].
+
+**5 POIN WAJIB:**
+1.  Ketentuan Penggunaan Akun.
+2.  Kekayaan Intelektual dan Lisensi Konten.
+3.  Batasan Tanggung Jawab.
+4.  Ketentuan Pembayaran dan Pengembalian Uang.
+5.  Penyelesaian Sengketa (Hukum yang Berlaku).`
+            },
+            { 
+                id: 38, 
+                category: "Analisis Data", 
+                title: "Membuat Pertanyaan untuk Analisis Kohort", 
+                role: "Analis Retensi Pelanggan", 
+                task: `Rancang 5 pertanyaan bisnis spesifik yang dapat dijawab menggunakan Analisis Kohort (Cohort Analysis) untuk [Jenis Perusahaan/Bisnis, misal: Aplikasi Berlangganan (Subscription App)].
+
+**5 PERTANYANAN HARUS MELIPUTI:**
+1.  Retensi Pelanggan (Retention).
+2.  Nilai Seumur Hidup (LTV).
+3.  Tingkat Churn (Churn Rate).
+4.  Efektivitas Pemasaran (Marketing Effectiveness).
+5.  Perilaku Pengguna berdasarkan Bulan Pendaftaran.`
+            },
+            { 
+                id: 39, 
+                category: "Akuntansi", 
+                title: "Jurnal Penyesuaian Sederhana", 
+                role: "Dosen Akuntansi", 
+                task: `Jelaskan kapan Jurnal Penyesuaian (*Adjusting Entries*) diperlukan dan berikan 3 contoh transaksi umum yang memerlukan jurnal penyesuaian di akhir periode (misal: Beban Dibayar di Muka, Penyusutan, Pendapatan Diterima di Muka).`
+            },
+            { 
+                id: 40, 
+                category: "Manajemen Sumber Daya Manusia (HR)", 
+                title: "Kerangka Program Onboarding Karyawan Baru (30/60/90 Hari)", 
+                role: "Spesialis Pengembangan Organisasi", 
+                task: `Rancang kerangka program *onboarding* karyawan baru yang komprehensif untuk posisi [Posisi Baru, misal: Social Media Manager].
+
+**STRUKTUR ONBOARDING WAJIB:**
+1.  **30 Hari Pertama:** Fokus pada Administrasi, Budaya, dan Pembelajaran Produk/Tim.
+2.  **60 Hari:** Fokus pada Kontribusi Awal, Pelatihan Keterampilan, dan Kepemilikan Proyek Kecil.
+3.  **90 Hari:** Fokus pada Kinerja Penuh, Evaluasi, dan Penetapan Tujuan Jangka Panjang.`
+            },
+
+            // --- KATEGORI 5: TEKNOLOGI & APLIKASI (10 PROMPT) ---
+            { 
+                id: 41, 
+                category: "Pengembangan Web (Backend)", 
+                title: "Membuat Blueprint API RESTful Sederhana", 
+                role: "Arsitek Solusi Backend", 
+                task: `Rancang blueprint API RESTful sederhana (menggunakan metode GET, POST, PUT, DELETE) untuk sistem [Nama Sistem, misal: Perpustakaan Buku].
+
+**STRUKTUR WAJIB:**
+1.  **Resource:** Tentukan 1 entitas utama (misal: /books).
+2.  **Endpoint:** Tuliskan 4 *endpoint* standar (GET All, GET Single, POST, PUT, DELETE).
+3.  **Payload (JSON):** Berikan contoh struktur JSON yang dikirim saat POST/PUT.`
+            },
+            { 
+                id: 42, 
+                category: "Pengembangan Web (Frontend)", 
+                title: "Strategi Pengoptimalan Kinerja Web (Core Web Vitals)", 
+                role: "Spesialis Optimasi Kinerja Web", 
+                task: `Berikan 3 tindakan teknis yang harus dilakukan pengembang frontend untuk meningkatkan skor Core Web Vitals (LCP, FID, CLS) pada website e-commerce yang lambat.
+
+**FOKUS PADA:**
+1.  **Largest Contentful Paint (LCP):** 2 cara untuk memuat konten terbesar lebih cepat.
+2.  **Cumulative Layout Shift (CLS):** 2 cara untuk mencegah pergeseran tata letak yang tidak terduga.
+3.  **Bonus:** Jelaskan apa itu *First Input Delay* (FID) dan mengapa penting.`
+            },
+            { 
+                id: 43, 
+                category: "Keamanan Siber", 
+                title: "Checklist Keamanan Web 5 Poin (OWASP Top 10)", 
+                role: "Konsultan Keamanan Siber", 
+                task: `Rancang checklist keamanan 5 poin yang harus diuji oleh pengembang untuk mencegah kerentanan keamanan web paling umum (berdasarkan OWASP Top 10).
+
+**5 Poin WAJIB:**
+1.  Pencegahan Injeksi (Injection).
+2.  Pencegahan Cross-Site Scripting (XSS).
+3.  Manajemen Autentikasi yang Aman.
+4.  Pengecekan Otorisasi (Broken Access Control).
+5.  Pencatatan dan Pemantauan yang Memadai (Logging).`
+            },
+            { 
+                id: 44, 
+                category: "Cloud Computing & Infrastruktur", 
+                title: "Memilih Layanan Cloud (AWS vs GCP vs Azure)", 
+                role: "Arsitek Cloud dan Konsultan DevOps", 
+                task: `Jelaskan secara ringkas perbandingan antara 3 penyedia layanan *Cloud* utama (AWS, GCP, Azure) sehubungan dengan [Jenis Aplikasi, misal: Aplikasi Web Skala Kecil dengan Database].
+
+**FOKUS PADA 3 ASPEK:**
+1.  Kemudahan Penggunaan Awal (Onboarding).
+2.  Keunggulan Layanan Database.
+3.  Strategi Penetapan Harga (Fleksibilitas).
+
+Berikan rekomendasi tunggal Anda untuk proyek baru ini dan jelaskan mengapa.`
+            },
+            { 
+                id: 45, 
+                category: "Data Science & Machine Learning", 
+                title: "Kerangka Proyek Machine Learning Sederhana", 
+                role: "Data Scientist dan Engineer", 
+                task: `Rancang kerangka 5 tahap untuk menyelesaikan proyek *Machine Learning* yang bertujuan untuk [Tujuan ML, misal: Memprediksi Churn Pelanggan].
+
+**5 TAHAP WAJIB:**
+1.  **Business Understanding** (Pemahaman Bisnis).
+2.  **Data Acquisition & Cleaning** (Akuisisi dan Pembersihan Data).
+3.  **Modeling & Training** (Pemodelan dan Pelatihan).
+4.  **Evaluation** (Evaluasi Kinerja Model).
+5.  **Deployment & Monitoring** (Penerapan dan Pemantauan).`
+            },
+            { 
+                id: 46, 
+                category: "Data Science & Machine Learning", 
+                title: "Menjelaskan Konsep Overfitting dan Underfitting", 
+                role: "Instruktur Machine Learning", 
+                task: `Jelaskan konsep *Overfitting* dan *Underfitting* dalam konteks pelatihan model Machine Learning kepada seorang Manajer Proyek yang tidak memiliki latar belakang teknis.
+
+**OUTPUT HARUS BERISI:**
+1.  Definisi masing-masing.
+2.  Satu analogi yang mudah dipahami (*non-teknis*).
+3.  2 tindakan spesifik untuk memperbaiki masalah *Overfitting*.`
+            },
+            { 
+                id: 47, 
+                category: "Pengembangan Aplikasi Seluler", 
+                title: "Membuat Rencana Monetisasi Aplikasi (3 Model)", 
+                role: "Konsultan Monetisasi Aplikasi Seluler", 
+                task: `Rancang 3 model monetisasi yang berbeda untuk [Jenis Aplikasi Seluler, misal: Aplikasi Pelatihan Bahasa Asing].
+
+**3 MODEL WAJIB:**
+1.  **Freemium:** Jelaskan fitur apa yang gratis dan fitur apa yang berbayar.
+2.  **In-App Purchases:** Berikan 3 ide item/layanan virtual yang dapat dibeli.
+3.  **Subscription (Langganan):** Berikan 3 manfaat utama yang mendorong langganan bulanan.`
+            },
+            { 
+                id: 48, 
+                category: "Sistem Manajemen Database", 
+                title: "Membuat Perbandingan Database SQL vs NoSQL", 
+                role: "Arsitek Database", 
+                task: `Buatkan tabel perbandingan (3 kolom) yang merangkum perbedaan antara Database SQL (Relasional) dan NoSQL (Non-Relasional).
+
+**KRITERIA PERBANDINGAN WAJIB:**
+1.  Struktur Data.
+2.  Skalabilitas.
+3.  Kasus Penggunaan Terbaik (Use Case).
+4.  Fleksibilitas Skema.`
+            },
+            { 
+                id: 49, 
+                category: "Pengembangan Web", 
+                title: "Checklist SEO Teknis Dasar untuk Pengembang", 
+                role: "Spesialis SEO Teknis", 
+                task: `Buatkan *checklist* 10 poin wajib untuk memastikan dasar-dasar SEO teknis telah dipenuhi oleh sebuah website baru.
+
+**POIN WAJIB MELIPUTI:** Robots.txt, Sitemap.xml, Canonicalization, SSL, Mobile-Responsiveness, Kecepatan Halaman.`
+            },
+            { 
+                id: 50, 
+                category: "AI & Otomasi Bisnis", 
+                title: "Mengidentifikasi 3 Proses Bisnis yang Dapat Diotomasi dengan AI", 
+                role: "Konsultan Transformasi Digital", 
+                task: `Identifikasi 3 proses bisnis yang berulang dan memakan waktu di [Jenis Perusahaan/Industri, misal: Perusahaan Layanan Pelanggan Outsourcing] yang dapat diotomasi atau ditingkatkan secara signifikan menggunakan kecerdasan buatan (AI/ML).
+
+**OUTPUT HARUS BERISI:**
+1.  Nama Proses.
+2.  Metode AI yang Direkomendasikan (misal: Klasifikasi Teks, Chatbot, Prediksi).
+3.  Perkiraan Penghematan Waktu/Biaya.`
+            }
+        ];
+
+        let currentCategory = 'Semua';
+
+        // Fungsi untuk mengambil daftar kategori unik
+        function getCategories() {
+            const categories = new Set(PROMPTS.map(p => p.category));
+            return ['Semua', ...Array.from(categories).sort()];
+        }
+
+        // Fungsi utama untuk me-render kartu prompt
+        function renderPrompts(filterText = '', category = 'Semua') {
+            const container = document.getElementById('prompt-cards-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+            
+            const filteredPrompts = PROMPTS.filter(p => {
+                const matchesCategory = category === 'Semua' || p.category === category;
+                const matchesText = filterText.trim() === '' || 
+                                    p.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                                    p.role.toLowerCase().includes(filterText.toLowerCase()) || 
+                                    p.task.toLowerCase().includes(filterText.toLowerCase());
+                return matchesCategory && matchesText;
+            });
+
+            if (filteredPrompts.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-gray-500">
+                                            <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            <p class="text-lg font-semibold">Tidak ada prompt yang ditemukan.</p>
+                                            <p>Coba sesuaikan kata kunci pencarian atau filter kategori.</p>
+                                        </div>`;
+                return;
+            }
+
+            filteredPrompts.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'prompt-card bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-600 cursor-pointer transition hover:shadow-xl';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">${p.category}</span>
+                        <span class="text-sm font-bold text-gray-400">#${p.id}</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-gray-900 mb-2">${p.title}</h2>
+                    <p class="text-sm text-gray-500 mb-4 italic">Role: ${p.role}</p>
+                    <div class="task-content">
+                        <p class="text-gray-700 leading-relaxed master-prompt-task">
+                            <span class="font-bold text-indigo-500">Tugas Detail:</span><br>${p.task}
+                        </p>
+                    </div>
+                    <div class="mt-5 flex justify-end">
+                        <button onclick="copyPromptContent('${p.title.replace(/'/g, "\\'")}', '${p.role.replace(/'/g, "\\'")}', \`${p.task.replace(/`/g, '\\`')}\`)" 
+                                class="copy-btn px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-150 ease-in-out">
+                            Salin Prompt Lengkap
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Fungsi untuk me-render dropdown kategori
+        function renderCategoryDropdown() {
+            const dropdown = document.getElementById('category-dropdown');
+            if (!dropdown) return;
+
+            dropdown.innerHTML = '';
+            const categories = getCategories();
+
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                if (cat === currentCategory) {
+                    option.selected = true;
+                }
+                dropdown.appendChild(option);
+            });
+        }
+
+        // Fungsi untuk menangani perubahan filter kategori
+        function handleCategoryChange(event) {
+            currentCategory = event.target.value;
+            const searchText = document.getElementById('search-input').value;
+            renderPrompts(searchText, currentCategory);
+        }
+
+        // Fungsi untuk menyalin konten prompt
+        function copyPromptContent(title, role, task) {
+            // Membuat prompt lengkap yang siap ditempel ke ChatGPT/Gemini
+            const fullPrompt = `MASTER PROMPT: ${title}\n\nPERAN (ROLE): ${role}\n\nINSTRUKSI LENGKAP:\n${task}`;
+            
+            // Menggunakan execCommand karena navigator.clipboard tidak selalu didukung di semua iframe
+            const textarea = document.createElement('textarea');
+            textarea.value = fullPrompt;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                const msg = successful ? 'Berhasil menyalin Master Prompt!' : 'Gagal menyalin.';
+                showMessageBox(msg, successful ? 'success' : 'error');
+            } catch (err) {
+                showMessageBox('Gagal menyalin, silakan salin secara manual.', 'error');
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Fungsi untuk menampilkan kotak pesan (menggantikan alert())
+        function showMessageBox(message, type) {
+            const box = document.createElement('div');
+            box.textContent = message;
+            box.className = `fixed top-5 right-5 p-4 rounded-lg shadow-xl text-white font-semibold transition-transform transform translate-x-full z-50`;
+            
+            if (type === 'success') {
+                box.classList.add('bg-green-500');
+            } else if (type === 'error') {
+                box.classList.add('bg-red-500');
+            } else {
+                box.classList.add('bg-indigo-500');
+            }
+
+            document.body.appendChild(box);
+            
+            // Animasi masuk
+            setTimeout(() => {
+                box.classList.remove('translate-x-full');
+                box.classList.add('translate-x-0');
+            }, 10);
+
+            // Animasi keluar
+            setTimeout(() => {
+                box.classList.remove('translate-x-0');
+                box.classList.add('translate-x-full');
+                box.addEventListener('transitionend', () => box.remove());
+            }, 3000);
+        }
+
+        // Inisialisasi setelah DOM dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup Event Listeners
+            const searchInput = document.getElementById('search-input');
+            const categoryDropdown = document.getElementById('category-dropdown');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    renderPrompts(e.target.value, currentCategory);
+                });
+            }
+
+            if (categoryDropdown) {
+                categoryDropdown.addEventListener('change', handleCategoryChange);
+            }
+
+            // Render awal
+            renderCategoryDropdown();
+            renderPrompts();
+        });
+
+    </script>
+
+    <div class="min-h-screen p-4 sm:p-8">
+        <div class="max-w-4xl mx-auto">
+            
+            <header class="text-center mb-10">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">
+                    🧠 Perpustakaan 50 Master Prompt Profesional
+                </h1>
+                <p class="text-lg text-gray-500">
+                    Prompt dengan instruksi detail, peran spesifik, dan batasan output untuk hasil AI yang maksimal.
+                </p>
+            </header>
+
+            <!-- Kontrol Pencarian dan Filter -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <input type="text" id="search-input" placeholder="Cari berdasarkan judul, peran, atau tugas..."
+                       class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 shadow-sm">
+                
+                <select id="category-dropdown" onchange="handleCategoryChange(event)"
+                        class="p-3 border border-gray-300 rounded-lg shadow-sm sm:w-1/3 focus:ring-indigo-500 focus:border-indigo-500">
+                    <!-- Opsi kategori di-render oleh JS -->
+                </select>
+            </div>
+
+            <!-- Kontainer Kartu Prompt -->
+            <div id="prompt-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 prompt-container">
+                <!-- Kartu-kartu prompt akan di-render di sini oleh JavaScript -->
+            </div>
+            
+            <footer class="mt-10 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
+                <p>Aplikasi HTML Interaktif Mandiri - Gunakan opsi salin untuk menyalin prompt lengkap.</p>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>
